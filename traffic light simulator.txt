@@ -1,0 +1,104 @@
+package csea;
+
+import java.awt.Checkbox;
+import java.awt.CheckboxGroup;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Frame;
+import java.awt.GridLayout;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class TrafficLightSimulator extends JFrame implements ItemListener
+{
+	JLabel lb1, lb2 ;
+	JPanel npanel ,cpanel;
+	CheckboxGroup cbg;
+	public  TrafficLightSimulator () 
+	{ 
+		setVisible(true);
+		setSize(600, 400);
+		setTitle("TrafficLightSimulator");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLayout(new GridLayout(2,1));
+		npanel=new JPanel (new FlowLayout());
+		cpanel =new JPanel (new FlowLayout());
+		lb1=new JLabel();
+		Font font =new Font("verdana",Font.BOLD,100);
+		
+		lb1.setFont(font);
+		npanel.add(lb1);
+		add(npanel);
+		Font fontR=new Font("Verdana",Font.BOLD,50);
+		
+		lb2=new JLabel("select Lights");
+		lb2.setFont(fontR);
+		cpanel.add(lb2);
+		
+		cbg=new CheckboxGroup();
+		Checkbox rbn1=new Checkbox("Red Light",cbg,false);
+		
+		
+		rbn1.setBackground(Color.RED);
+		rbn1.setFont( fontR);
+		cpanel.add(rbn1);
+		rbn1.addItemListener(this);
+		
+		Checkbox rbn2=new Checkbox("Orange Light",cbg,false);
+		rbn2.setBackground(Color.ORANGE);
+		rbn2.setFont(fontR);
+		cpanel.add(rbn2);
+		rbn2.addItemListener(this);
+		
+		
+		Checkbox rbn3=new Checkbox("Green Light",cbg,false);
+		rbn3.setBackground(Color.GREEN);
+		rbn3.setFont(fontR);
+		cpanel.add(rbn3);
+		rbn3.addItemListener(this);
+		add(cpanel);
+		}
+		
+			
+		
+	
+
+	public static void main(String[] args)
+	{
+		new TrafficLightSimulator();
+		
+	}
+	@Override
+	public void itemStateChanged(ItemEvent e) {
+		// TODO Auto-generated method stub
+		Checkbox chk=cbg.getSelectedCheckbox();
+		String str=chk.getLabel();
+		char choice=str.charAt(0);
+		switch(choice) 
+		{
+		case 'R':lb1.setText("STOP");
+		lb1.setForeground(Color.RED);
+		break;
+		case 'O':lb1.setText("READY");
+		lb1.setForeground(Color.ORANGE);
+		break;
+		case'G':lb1.setText("GO");
+		lb1.setForeground(Color.GREEN);
+		break;
+		
+		
+	}
+
+
+
+
+		
+	}
+}
+
+
